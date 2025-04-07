@@ -27,7 +27,6 @@ import xml.etree.ElementTree as ET
 
 
 import aiohttp
-import requests
 from requests.exceptions import RequestException
 from bs4 import BeautifulSoup, PageElement, Tag, ResultSet
 import duckdb
@@ -51,6 +50,7 @@ from .utils.utils import (
     unique_hashable,
     unique_stack_list,
 )
+from security import safe_requests
 
 def dict_to_string_iterable(input_dict: dict) -> Iterable[str]:
     """
@@ -517,7 +517,7 @@ class BaseAutoScraper(ABC):
     def _get_robots_rules(self, robots_url: str) -> list:
         try:
             self.logger.info(f"Getting robots.txt from '{robots_url}'...")
-            response = requests.get(robots_url, timeout=10)  # 10 seconds timeout
+            response = safe_requests.get(robots_url, timeout=10)  # 10 seconds timeout
             if response.status_code == 200:
                 self.logger.info("robots.txt response ok")
                 content = response.text

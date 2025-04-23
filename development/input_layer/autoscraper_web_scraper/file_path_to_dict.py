@@ -11,7 +11,6 @@ import pathlib
 import pickle
 import re
 from typing import Any, Callable
-import xml.etree.ElementTree as ET
 
 
 import duckdb
@@ -27,6 +26,7 @@ from config.config import (
     PASSWORD
 )
 from logger.logger import Logger
+import defusedxml.ElementTree
 
 
 def _sql_filepath_to_dict(file_path: str, open_as: str = 'dict') -> dict[str, str]:
@@ -74,7 +74,7 @@ def _get_from_mysql_server(file_path: str, open_as: str = 'dict') -> dict[str, A
     raise NotImplementedError("mysql database not implemented yet.")
 
 def _open_xml(file_path: str, open_as: str = 'dict') -> dict[str, Any]:
-    return {elem.tag: elem.text for elem in ET.parse(file_path).getroot().iter()}
+    return {elem.tag: elem.text for elem in defusedxml.ElementTree.parse(file_path).getroot().iter()}
 
 def _get_from_duck_db(file_path: str, open_as: str = 'dict') -> dict[str, Any]:
     conn = duckdb.connect(database=file_path, read_only=True)

@@ -241,7 +241,7 @@ class PlaywrightScrapper:
 
         # Open the image after it's saved.
         if not open_image_after_save: # Normal usage: explorer.exe image.png NOTE This will only work for WSL.
-            subprocess.call(["mnt/c/Windows/explorer.exe", filepath], shell=True)
+            subprocess.call(["mnt/c/Windows/explorer.exe", filepath], shell=False)
         return
 
     @try_except(exception=[PlaywrightTimeoutError, PlaywrightError], raise_exception=True)

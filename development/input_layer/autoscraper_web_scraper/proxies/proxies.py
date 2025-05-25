@@ -3,7 +3,6 @@ from dataclasses import dataclass, field
 from enum import Enum
 import os
 from pathlib import Path
-import random
 import logging
 
 
@@ -18,6 +17,7 @@ from .utils import (
     validate_path_then_return_it,
     get_rid_of_the_proxies_we_have_already_used
 )
+import secrets
 
 
 logger = logging.getLogger(__name__)
@@ -187,7 +187,7 @@ class Proxies:
         """
         # Return proxies from the set as specified by _num_proxies_returned
         try:
-            chosen_proxies: list[str] = random.sample(proxies_set, k=self._num_proxies_returned)
+            chosen_proxies: list[str] = secrets.SystemRandom().sample(proxies_set, k=self._num_proxies_returned)
         except ValueError:
             logger.warning("proxies_set has run out of new proxies. Skipping...")
             return None

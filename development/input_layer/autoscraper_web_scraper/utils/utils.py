@@ -1,12 +1,12 @@
 from collections import OrderedDict
 from difflib import SequenceMatcher
-import random
 import string
 from typing import Any, Pattern, Optional, Hashable
 import unicodedata
 
 
 from bs4 import Tag
+import secrets
 
 
 def unique_stack_list(stack_list: list[Hashable]) -> list[Hashable]:
@@ -28,7 +28,7 @@ def unique_hashable(hashable_items: list[Hashable]) -> list[OrderedDict]:
 
 def get_random_str(n: int) -> str:
     chars = string.ascii_lowercase + string.digits
-    return ''.join(random.choice(chars) for i in range(n))
+    return ''.join(secrets.choice(chars) for i in range(n))
 
 
 def get_non_rec_text(element: Tag) -> str:

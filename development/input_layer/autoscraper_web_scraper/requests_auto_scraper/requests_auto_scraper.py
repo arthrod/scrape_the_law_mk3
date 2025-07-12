@@ -4,8 +4,6 @@ from collections import defaultdict
 from html import unescape
 from urllib.parse import urljoin, urlparse
 from pathlib import Path
-
-import requests
 from bs4 import BeautifulSoup
 
 from ..utils.utils import (
@@ -18,6 +16,7 @@ from ..utils.utils import (
     unique_hashable,
     unique_stack_list,
 )
+from security import safe_requests
 
 request_headers = {
     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_5) AppleWebKit/537.36 \
@@ -40,7 +39,7 @@ class RequestsAutoScraper:
 
         user_headers = request_args.pop("headers", {})
         headers.update(user_headers)
-        res = requests.get(url, headers=headers, **request_args)
+        res = safe_requests.get(url, headers=headers, **request_args)
         if res.encoding == "ISO-8859-1" and not "ISO-8859-1" in res.headers.get(
             "Content-Type", ""
         ):
@@ -127,7 +126,7 @@ class _BaseAutoScraper(object):
 
         user_headers = request_args.pop("headers", {})
         headers.update(user_headers)
-        res = requests.get(url, headers=headers, **request_args)
+        res = safe_requests.get(url, headers=headers, **request_args)
         if res.encoding == "ISO-8859-1" and not "ISO-8859-1" in res.headers.get(
             "Content-Type", ""
         ):
